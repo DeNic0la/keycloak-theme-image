@@ -3,5 +3,8 @@
 # === Owned files start ===
 # === Owned files end =====
 
+# === @keycloakify/keycloak-account-ui v260601.0.0 ===
+/account/early-color-scheme.js
+
 # === @oussemasahbeni/keycloakify-login-shadcn v250004.0.20 ===
 /early-color-scheme.js
