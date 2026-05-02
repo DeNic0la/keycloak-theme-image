@@ -3,10 +3,13 @@
 # === Owned files start ===
 # account/i18next.d.ts
 # account/KcAccountUi.tsx
+# login/i18n.ts
 # login/index.css
+# login/KcPage.tsx
 # account/assets/logo.svg
 # email/html/template.ftl
 # login/components/Template/Template.tsx
+# login/components/ui/ThemeToggle.tsx
 # === Owned files end =====
 
 # === @keycloakify/email-native v260007.0.0 ===
@@ -273,9 +276,7 @@
 
 # === @oussemasahbeni/keycloakify-login-shadcn v250004.0.20 ===
 /components/ThemeProvider.tsx
-/login/i18n.ts
 /login/KcContext.ts
-/login/KcPage.tsx
 /login/styleLevelCustomization.tsx
 /components/lib/utils.ts
 /components/ui/alert.tsx
@@ -306,7 +307,6 @@
 /login/components/Template/useAuthChecker.ts
 /login/components/Template/useInitializeTemplate.ts
 /login/components/ui/Langauges.tsx
-/login/components/ui/ThemeToggle.tsx
 /login/components/UserProfileFormFields/AddRemoveButtonsMultiValuedAttribute.tsx
 /login/components/UserProfileFormFields/DO_MAKE_USER_CONFIRM_PASSWORD.ts
 /login/components/UserProfileFormFields/FieldErrors.tsx

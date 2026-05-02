@@ -94,7 +94,7 @@ export function Template(props: {
                         <Button type="button" variant="outline" size="sm" asChild>
                             <a href={kcContext.client?.baseUrl ?? redirectUrlOrigin}>
                                 <FiHome />
-                                <span className="hidden sm:inline">Home</span>
+                                <span className="hidden sm:inline">{msg("jungschi.home")}</span>
                             </a>
                         </Button>
 
@@ -108,12 +108,9 @@ export function Template(props: {
             <main className="jungschi-main">
                 <section className="jungschi-auth-panel" aria-label={msgStr("loginAccountTitle")}>
                     <div className="jungschi-auth-copy">
-                        <p className="jungschi-eyebrow">Pfadi. Glaube. Gemeinschaft.</p>
+                        <p className="jungschi-eyebrow">{msg("jungschi.authEyebrow")}</p>
                         <h2>{APP_NAME}</h2>
-                        <p>
-                            Melde dich an, um sicher auf deine Jungschi-Dienste, Einladungen
-                            und Kontoverwaltung zuzugreifen.
-                        </p>
+                        <p>{msg("jungschi.authDescription")}</p>
                     </div>
 
                     <Card className="jungschi-card">
@@ -258,7 +255,7 @@ export function Template(props: {
 
             <footer className="jungschi-footer">
                 <p>
-                    © {currentYear} {APP_NAME}. Alle Rechte vorbehalten.
+                    © {currentYear} {APP_NAME}. {msg("jungschi.footerRights")}
                 </p>
             </footer>
         </div>
