@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# keycloak-theme-image
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Keycloakify-based custom theme for the `keycloak-theme-image` realm UI.
 
-Currently, two official plugins are available:
+## Theme Scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `login`: custom React login theme
+- `account`: Keycloak account `Single-Page` implementation with PatternFly token reskin
+- `email`: native Keycloak email templates with a shared branded HTML wrapper
 
-## React Compiler
+## Keycloak 26 Targeting
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This repo is configured for Keycloak 26.
 
-## Expanding the ESLint configuration
+- `accountThemeImplementation` stays `"Single-Page"`
+- for this account mode, Keycloakify accepts only `"22-to-25"` and `"all-other-versions"` as `keycloakVersionTargets`
+- this repo disables `"22-to-25"` and builds only `"all-other-versions"`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Expected packaged output:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- `dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Commands
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `pnpm dev`: local Vite development
+- `pnpm build`: type-check and build the app
+- `pnpm lint`: run ESLint
+- `pnpm build-keycloak-theme`: build the web app, then package the Keycloak theme jar
+
+Before shipping changes, run:
+
+```bash
+pnpm lint
+pnpm build
+pnpm build-keycloak-theme
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## patch-package Scaffolding
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`patch-package` is installed and runs during `postinstall` before `keycloakify sync-extensions`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This repo does not currently patch Keycloakify behavior. The scaffolding exists so future kcContext generator changes can be captured in `patches/`.
+
+If you later need a real kcContext generator override:
+
+1. Edit the relevant file under `node_modules/keycloakify/...`
+2. Run `npx patch-package keycloakify`
+3. Commit the generated patch file in `patches/`
+
+For kcContext generator customization, the usual target is the Keycloakify Freemarker declaration template that generates `window.kcContext`.
+
+## Design Direction
+
+- `login` and `account` follow the `jungschi.denic0la.ch` brand direction
+- `email` leans closer to the calmer editorial look from `jungscharluzern.ch`
+- `login` and `account` share tokens, but `email` stays email-safe and table-based

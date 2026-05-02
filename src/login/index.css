@@ -64,59 +64,61 @@
 
 :root {
     --radius: 0.75rem;
-    --background: #fafafa;
-    --foreground: #18181b;
-    --card: #ffffff;
-    --card-foreground: #18181b;
-    --popover: #ffffff;
-    --popover-foreground: #18181b;
-    --primary: #863bff;
-    --primary-foreground: #ffffff;
-    --secondary: #f4f4f5;
-    --secondary-foreground: #27272a;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --accent: #f5f3ff;
-    --accent-foreground: #6d28d9;
+    --background: #f5f1e8;
+    --foreground: #1f2a23;
+    --card: #fffdf8;
+    --card-foreground: #1f2a23;
+    --popover: #fffdf8;
+    --popover-foreground: #1f2a23;
+    --primary: #2f7d57;
+    --primary-foreground: #f8f6f0;
+    --secondary: #d59b3d;
+    --secondary-foreground: #2c2416;
+    --muted: #ebe3d4;
+    --muted-foreground: #5d665f;
+    --accent: #e6f0e9;
+    --accent-foreground: #275f44;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #e4e4e7;
-    --input: #d4d4d8;
-    --ring: #aa3bff;
-    --jungschi-primary: #863bff;
-    --jungschi-primary-strong: #6d28d9;
-    --jungschi-primary-soft: #f5f3ff;
-    --jungschi-surface: #ffffff;
-    --jungschi-surface-muted: #f4f4f5;
-    --jungschi-text-muted: #71717a;
-    --jungschi-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --border: #d8cfbf;
+    --input: #d8cfbf;
+    --ring: #2f7d57;
+    --jungschi-primary: #2f7d57;
+    --jungschi-primary-strong: #235b40;
+    --jungschi-primary-soft: #e6f0e9;
+    --jungschi-secondary: #d59b3d;
+    --jungschi-surface: #fffdf8;
+    --jungschi-surface-muted: #efe7d8;
+    --jungschi-text-muted: #5d665f;
+    --jungschi-shadow: 0 18px 40px rgb(41 53 43 / 0.08), 0 6px 18px rgb(41 53 43 / 0.08);
 }
 
 .dark {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --card: #18181b;
-    --card-foreground: #fafafa;
-    --popover: #18181b;
-    --popover-foreground: #fafafa;
-    --primary: #a855f7;
-    --primary-foreground: #ffffff;
-    --secondary: #27272a;
-    --secondary-foreground: #fafafa;
-    --muted: #27272a;
-    --muted-foreground: #a1a1aa;
-    --accent: #2e1065;
-    --accent-foreground: #f5f3ff;
+    --background: #172019;
+    --foreground: #f6f0e4;
+    --card: #1f2b22;
+    --card-foreground: #f6f0e4;
+    --popover: #1f2b22;
+    --popover-foreground: #f6f0e4;
+    --primary: #67b086;
+    --primary-foreground: #132118;
+    --secondary: #d7aa63;
+    --secondary-foreground: #1f1b13;
+    --muted: #253228;
+    --muted-foreground: #c9cfbe;
+    --accent: #1f3d2b;
+    --accent-foreground: #def0e4;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: rgb(255 255 255 / 10%);
-    --input: rgb(255 255 255 / 15%);
-    --ring: #c084fc;
-    --jungschi-primary: #c084fc;
-    --jungschi-primary-strong: #d8b4fe;
-    --jungschi-primary-soft: rgb(126 34 206 / 16%);
-    --jungschi-surface: #18181b;
-    --jungschi-surface-muted: #27272a;
-    --jungschi-text-muted: #a1a1aa;
-    --jungschi-shadow: 0 1px 3px rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.35);
+    --border: rgb(232 226 214 / 12%);
+    --input: rgb(232 226 214 / 14%);
+    --ring: #67b086;
+    --jungschi-primary: #67b086;
+    --jungschi-primary-strong: #8ac3a2;
+    --jungschi-primary-soft: rgb(103 176 134 / 0.16);
+    --jungschi-secondary: #d7aa63;
+    --jungschi-surface: #1f2b22;
+    --jungschi-surface-muted: #253228;
+    --jungschi-text-muted: #c9cfbe;
+    --jungschi-shadow: 0 18px 42px rgb(0 0 0 / 0.26), 0 8px 24px rgb(0 0 0 / 0.22);
 }
 
 @layer utilities {
@@ -139,7 +141,7 @@
     }
     body {
         @apply bg-background text-foreground m-0 text-sm;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: Inter, "Segoe UI", sans-serif;
     }
     button:not(:disabled),
     [role="button"]:not(:disabled) {
@@ -154,8 +156,9 @@
     flex-direction: column;
     overflow: hidden;
     background:
-        radial-gradient(circle at 14% 24%, color-mix(in srgb, var(--jungschi-primary) 12%, transparent) 0 16rem, transparent 28rem),
-        radial-gradient(circle at 88% 20%, color-mix(in srgb, #47bfff 12%, transparent) 0 12rem, transparent 24rem),
+        radial-gradient(circle at 14% 24%, color-mix(in srgb, var(--jungschi-primary) 14%, transparent) 0 16rem, transparent 28rem),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--jungschi-secondary) 16%, transparent) 0 12rem, transparent 24rem),
+        radial-gradient(circle at 60% 100%, color-mix(in srgb, #ffffff 55%, transparent) 0 18rem, transparent 28rem),
         linear-gradient(180deg, var(--background) 0%, var(--jungschi-surface-muted) 100%);
     color: var(--foreground);
 }
@@ -166,8 +169,8 @@
     pointer-events: none;
     content: "";
     background-image:
-        linear-gradient(rgb(134 59 255 / 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(134 59 255 / 0.055) 1px, transparent 1px);
+        linear-gradient(rgb(47 125 87 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(47 125 87 / 0.05) 1px, transparent 1px);
     background-size: 52px 52px;
     mask-image: linear-gradient(to bottom, black, transparent 70%);
 }
@@ -177,7 +180,7 @@
     top: 0;
     z-index: 50;
     border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--jungschi-surface) 92%, transparent);
+    background: color-mix(in srgb, var(--jungschi-surface) 88%, transparent);
     box-shadow: var(--jungschi-shadow);
     backdrop-filter: blur(16px);
 }
@@ -198,9 +201,9 @@
     align-items: center;
     gap: 0.75rem;
     color: var(--jungschi-primary);
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: -0.05em;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-decoration: none;
 }
 
@@ -210,11 +213,11 @@
     height: 2.25rem;
     place-items: center;
     border-radius: 0.7rem;
-    background: linear-gradient(135deg, var(--jungschi-primary), #47bfff);
+    background: linear-gradient(135deg, var(--jungschi-primary), var(--jungschi-secondary));
     color: white;
     font-size: 1.125rem;
     line-height: 1;
-    box-shadow: 0 12px 30px rgb(134 59 255 / 0.28);
+    box-shadow: 0 14px 28px rgb(47 125 87 / 0.22);
 }
 
 .jungschi-nav-actions {
@@ -229,12 +232,12 @@
     display: grid;
     flex: 1;
     place-items: center;
-    padding: 4rem 1rem;
+    padding: 4.5rem 1rem;
 }
 
 .jungschi-auth-panel {
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(22rem, 30rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 30rem);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: center;
     width: min(100%, 72rem);
@@ -246,11 +249,12 @@
 
 .jungschi-auth-copy h2 {
     margin-top: 0.75rem;
-    color: var(--jungschi-primary);
+    color: var(--foreground);
     font-size: clamp(3rem, 8vw, 5.75rem);
     font-weight: 900;
     letter-spacing: -0.07em;
     line-height: 0.92;
+    text-wrap: balance;
 }
 
 .jungschi-auth-copy p:last-child {
@@ -262,7 +266,7 @@
 }
 
 .jungschi-eyebrow {
-    color: var(--foreground);
+    color: var(--jungschi-primary);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -273,9 +277,10 @@
     gap: 0;
     border-color: var(--border);
     border-radius: 1.25rem;
-    background: color-mix(in srgb, var(--card) 94%, transparent);
-    box-shadow: 0 24px 70px rgb(24 24 27 / 0.14), var(--jungschi-shadow);
-    backdrop-filter: blur(18px);
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, white) 0%, color-mix(in srgb, var(--card) 92%, var(--jungschi-primary-soft)) 100%);
+    box-shadow: 0 32px 80px rgb(41 53 43 / 0.12), var(--jungschi-shadow);
+    backdrop-filter: blur(20px);
 }
 
 .jungschi-card-header {
@@ -309,11 +314,12 @@
 
 [data-slot="button"][data-variant="default"] {
     min-height: 2.75rem;
-    box-shadow: 0 10px 22px rgb(134 59 255 / 0.24);
+    box-shadow: 0 12px 24px rgb(47 125 87 / 0.2);
 }
 
 [data-slot="button"][data-variant="outline"] {
     background: color-mix(in srgb, var(--jungschi-surface) 82%, transparent);
+    border-color: color-mix(in srgb, var(--jungschi-primary) 16%, var(--border));
 }
 
 [data-slot="input"],
@@ -321,6 +327,7 @@
     min-height: 2.75rem;
     border-radius: 0.55rem;
     background: var(--card);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
 [data-slot="field-label"] {
@@ -332,6 +339,25 @@
 .link-style a {
     color: var(--jungschi-primary);
     font-weight: 650;
+}
+
+#kc-content {
+    color: var(--foreground);
+}
+
+#kc-content a:hover,
+.link-style a:hover {
+    color: var(--jungschi-primary-strong);
+}
+
+#kc-content-wrapper,
+#kc-form-wrapper {
+    display: grid;
+    gap: 1rem;
+}
+
+.subtitle {
+    color: var(--jungschi-text-muted);
 }
 
 @media (max-width: 64rem) {

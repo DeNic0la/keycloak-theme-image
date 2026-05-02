@@ -4,12 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "postinstall": "keycloakify sync-extensions",
+    "postinstall": "patch-package && keycloakify sync-extensions",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build-keycloak-theme": "npm run build && keycloakify build",
+    "build-keycloak-theme": "rm -rf dist_keycloak && npm run build && keycloakify build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -45,7 +45,8 @@
     "react-router-dom": "^6.30.3",
     "@keycloak/keycloak-admin-client": "26.6.1",
     "@patternfly/react-styles": "^5.4.1",
-    "oidc-spa": "~10.0.5"
+    "oidc-spa": "~10.0.5",
+    "@keycloakify/email-native": "~260007.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -63,6 +64,7 @@
     "storybook": "^9.0.4",
     "@storybook/react-vite": "^9.0.4",
     "@keycloakify/login-ui-storybook": "~250004.2.0",
-    "@types/lodash-es": "^4.17.12"
+    "@types/lodash-es": "^4.17.12",
+    "patch-package": "^8.0.1"
   }
 }

@@ -23,7 +23,7 @@ import { useKcContext } from "../../KcContext";
 import { Languages } from "../ui/Langauges";
 import { useInitializeTemplate } from "./useInitializeTemplate";
 
-const APP_NAME = "Jungschi";
+const APP_NAME = "Jungschi Luzern";
 
 export function Template(props: {
     displayInfo?: boolean;
@@ -108,9 +108,12 @@ export function Template(props: {
             <main className="jungschi-main">
                 <section className="jungschi-auth-panel" aria-label={msgStr("loginAccountTitle")}>
                     <div className="jungschi-auth-copy">
-                        <p className="jungschi-eyebrow">Keycloak Login</p>
+                        <p className="jungschi-eyebrow">Pfadi. Glaube. Gemeinschaft.</p>
                         <h2>{APP_NAME}</h2>
-                        <p>{msg("welcomeMessage")}</p>
+                        <p>
+                            Melde dich an, um sicher auf deine Jungschi-Dienste, Einladungen
+                            und Kontoverwaltung zuzugreifen.
+                        </p>
                     </div>
 
                     <Card className="jungschi-card">
